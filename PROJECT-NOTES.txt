@@ -1,0 +1,13 @@
+GUARDIANX PROJECT CONTENTS
+
+- src/                  Original GuardianX React frontend, components, data and green-black CSS
+- backend/              Express API, MongoDB models, registration/login, JWT middleware and admin endpoints
+- .env.example          Frontend API URL template
+- backend/.env.example  Backend MongoDB/JWT/admin configuration template
+- setup.cmd             Windows dependency installer
+- README.md             Complete setup and run guide
+
+The original dashboard layout, navigation, green-black color palette and page structure are retained.
+Authentication and account registration are connected to the backend. Admin dashboard user count and user management list read from MongoDB.
+
+Important: the existing scanning and threat-intelligence screens remain the original UI/demo workflows. Actual scanning engines and external threat-intelligence provider integrations are not part of the supplied implementation files, so they are not represented as live detection.
