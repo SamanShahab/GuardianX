@@ -1,11 +1,21 @@
 GUARDIANX PROJECT CONTENTS
 
-- src/                  Original GuardianX React frontend, components, data and green-black CSS
+- frontend/             React + Vite frontend, components, data and green-black CSS
 - backend/              Express API, MongoDB models, registration/login, JWT middleware and admin endpoints
-- .env.example          Frontend API URL template
+- frontend/.env.example Frontend API URL template
 - backend/.env.example  Backend MongoDB/JWT/admin configuration template
 - setup.cmd             Windows dependency installer
 - README.md             Complete setup and run guide
+
+Run the frontend from the frontend folder:
+  cd frontend
+  npm install
+  npm run dev
+
+Run the backend from the backend folder:
+  cd backend
+  npm install
+  npm run dev
 
 The original dashboard layout, navigation, green-black color palette and page structure are retained.
 Authentication and account registration are connected to the backend. Admin dashboard user count and user management list read from MongoDB.

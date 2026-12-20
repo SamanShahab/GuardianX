@@ -2,6 +2,10 @@
 
 GuardianX is a React + Vite frontend with an Express + MongoDB backend. The original green-black visual theme, dashboard layout, navigation, security-tool pages, and admin sections are retained. Account registration and sign-in use the backend API.
 
+## Project structure
+- `frontend/` — React and Vite frontend
+- `backend/` — Express API, MongoDB, authentication and admin endpoints
+
 ## Requirements
 - Node.js 20 LTS or newer
 - npm
@@ -39,13 +43,14 @@ npm run dev
 The API runs at `http://localhost:5000`. Check `http://localhost:5000/api/health` to confirm it is running.
 
 ## 4. Configure and start the frontend
-Open a second terminal in the project root (the folder containing the root `package.json`):
+Open a second terminal:
 
 ```bash
+cd frontend
 npm install
 ```
 
-Copy `.env.example` to `.env` if you need to change the API URL. Then run:
+Copy `frontend/.env.example` to `frontend/.env` if you need to change the API URL. Then run:
 
 ```bash
 npm run dev
