@@ -156,6 +156,8 @@ input::placeholder, textarea::placeholder { color: #607164; }
   .main-area { margin-left: 248px; }
   .stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .dashboard-grid { grid-template-columns: 1fr; }
+  .admin-content-grid { grid-template-columns: 1fr; }
+  .activity-summary { max-width: none; }
 }
 @media (max-width: 760px) {
   .sidebar { width: 278px; box-shadow: 20px 0 60px rgba(0,0,0,.38); }
@@ -175,6 +177,9 @@ input::placeholder, textarea::placeholder { color: #607164; }
   .login-card { max-width: 520px; margin: 0 auto; padding: 26px 22px; }
   .login-footer { display: none; }
   .login-page::before { display: none; }
+  .admin-overview { grid-template-columns: 1fr; padding: 20px; }
+  .overview-metric { margin-top: 18px; border-left: 0; border-top: 1px solid #244633; padding: 16px 0 0; }
+  .overview-copy h2 { font-size: 20px; }
 }
 @media (max-width: 420px) {
   .stats-grid { grid-template-columns: 1fr; }
@@ -184,4 +189,54 @@ input::placeholder, textarea::placeholder { color: #607164; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+/* High-clarity executive dashboard enhancements */
+.admin-overview {
+  min-height: 150px;
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  align-items: center;
+  margin: 0 0 14px;
+  padding: 26px 28px;
+  border: 1px solid #244633;
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, rgba(34,197,94,.08), transparent 58%),
+    radial-gradient(circle at 82% 20%, rgba(74,222,128,.10), transparent 24%),
+    #0d1911;
+  overflow: hidden;
+}
+.overview-label { display: inline-flex; align-items: center; color: #73cf92; font-size: 9px; font-weight: 700; letter-spacing: 1.7px; }
+.overview-copy h2 { margin: 10px 0 6px; font-family: 'Manrope', sans-serif; font-size: 24px; letter-spacing: -.8px; }
+.overview-copy p { margin: 0; color: #91a398; font-size: 12px; }
+.overview-metric { align-self: stretch; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid #244633; padding-left: 28px; }
+.overview-metric span { color: #70d695; font-size: 10px; text-transform: uppercase; letter-spacing: 1.3px; }
+.overview-metric strong { margin: 7px 0 2px; font-family: 'Manrope', sans-serif; font-size: 29px; }
+.overview-metric small { color: #718276; }
+.admin-content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; }
+.activity-summary { min-width: 0; }
+.health-score { display: grid; grid-template-columns: 82px 1fr; align-items: center; gap: 14px; margin: 18px 0; }
+.score-ring { width: 82px; height: 82px; display: grid; place-items: center; border-radius: 50%; border: 7px solid #173523; border-top-color: #4ade80; border-right-color: #35b96a; box-shadow: 0 0 24px rgba(74,222,128,.07); }
+.score-ring span { font-family: 'Manrope', sans-serif; font-size: 19px; }
+.health-score b, .health-score small { display: block; }
+.health-score b { font-size: 12px; }
+.health-score small { margin-top: 5px; color: #718276; line-height: 1.4; }
+.health-list { border-top: 1px solid var(--gx-line-soft); }
+.health-list div { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--gx-line-soft); font-size: 11px; }
+.health-list span { color: #7f9185; }
+.health-list strong { color: #75d69a; font-weight: 600; }
+.account-cell { display: flex; align-items: center; gap: 9px; }
+.account-cell > span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: #15301f; border: 1px solid #28543a; color: #86dba5; }
+.account-cell b { color: #d8e4dc; }
+.table-panel { box-shadow: 0 14px 38px rgba(0,0,0,.10); }
+
+@media (max-width: 1180px) {
+  .admin-content-grid { grid-template-columns: 1fr; }
+  .activity-summary { max-width: none; }
+}
+@media (max-width: 760px) {
+  .admin-overview { grid-template-columns: 1fr; padding: 20px; }
+  .overview-metric { margin-top: 18px; border-left: 0; border-top: 1px solid #244633; padding: 16px 0 0; }
+  .overview-copy h2 { font-size: 20px; }
 }
