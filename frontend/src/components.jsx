@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import {
   Shield, ScanSearch, AlertTriangle, ShieldAlert, Link as LinkIcon, Mail,
   FileSearch, QrCode, KeyRound, Globe, Network, LayoutDashboard, History,
@@ -28,19 +29,30 @@ export function Brand({ compact = false }) {
 }
 
 export function StatCard({ item }) {
-  return <div className="stat-card">
+  return <motion.div
+    className="stat-card"
+    initial={{ opacity: 0, y: 10 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.38, ease: [0.22, 0.61, 0.36, 1] }}
+    whileHover={{ y: -3 }}
+  >
     <div className={`stat-icon ${item.tone}`}><Icon name={item.icon} size={19}/></div>
     <div className="stat-label">{item.label}</div>
     <div className="stat-value">{item.value}<small>{item.suffix || ""}</small></div>
     <div className="stat-change">{item.change}</div>
-  </div>;
+  </motion.div>;
 }
 
 export function SectionHeading({ eyebrow, title, description, action }) {
-  return <div className="section-heading">
+  return <motion.div
+    className="section-heading"
+    initial={{ opacity: 0, y: 8 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.32, ease: [0.22, 0.61, 0.36, 1] }}
+  >
     <div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1>{description && <p>{description}</p>}</div>
     {action}
-  </div>;
+  </motion.div>;
 }
 
 export function RiskBadge({ value }) {
